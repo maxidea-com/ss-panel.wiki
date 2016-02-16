@@ -15,12 +15,12 @@ ss-panel控制台使用本人定制的版本：[https://github.com/maxidea-com/s
     apt-get update #更新源
  
 
-###1.1）设置中国时区
+### 1.1）设置中国时区
 
     tzselect #运行后选择“Asia->China->Beijing Time”
     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
     date #此时时区正确显示为CST，例如: Sat Feb 13 16:55:55 CST 2016
-###1.2) 设置中文支持
+### 1.2) 设置中文支持
 
     vi /var/lib/locales/supported.d/local
 写入：
@@ -40,16 +40,16 @@ ss-panel控制台使用本人定制的版本：[https://github.com/maxidea-com/s
     set encoding=prc
  
 
-##2）安装Redis\MySQL\PHP\Nginx
+## 2）安装Redis\MySQL\PHP\Nginx
 
-###2.1）安装Redis
+### 2.1）安装Redis
 
 ss-panel v3支持多种存储用户认证信息的方式，推荐使用Redis存储
 
     apt-get install redis-server #安装完成保持默认配置即可
  
 
-###2.2）安装和配置MySQL
+### 2.2）安装和配置MySQL
 
     apt-get install mysql-server #安装过程会提示配置root用户密码，例如: pw123456
 启动mysql：
@@ -74,37 +74,39 @@ ss-panel v3支持多种存储用户认证信息的方式，推荐使用Redis存�
    vi ~/.bash_aliases
 添加一行：
 
-   alias ssdb='mysql --user=ssuser --password=sspasswd --host=localhost'
-2.3) 安装PHP、Nginx、Git等
+    alias ssdb='mysql --user=ssuser --password=sspasswd --host=localhost'
+### 2.3) 安装PHP、Nginx、Git等
 
-apt-get install git curl php5 php-guzzle php5-mysql nginx php5-fpm
-2.4）安装PIP，并通过PIP安装cymysql
+    apt-get install git curl php5 php-guzzle php5-mysql nginx php5-fpm
+### 2.4）安装PIP，并通过PIP安装cymysql
 
-apt-get install python-pip python-m2crypto 
-pip install --upgrade pip 
-pip install --upgrade setuptools
-pip install cymysql
-3）安装Shadowsocks多用户版本
+    apt-get install python-pip python-m2crypto 
+    pip install --upgrade pip 
+    pip install --upgrade setuptools
+    pip install cymysql
+## 3）安装Shadowsocks多用户版本
 
-3.1) 安装shadowsocks manyuser
+### 3.1) 安装shadowsocks manyuser
 
 系统安装到/opt下：
 
-cd /opt
-git clone -b manyuser https://github.com/mengskysama/shadowsocks.git
+    cd /opt
+    git clone -b manyuser https://github.com/mengskysama/shadowsocks.git
 导入初始化数据库：
 
-cd ./shadowsocks/shadowsocks
-mysql -u ssuser -psspasswd sspanel < ./shadowsocks.sql
+    cd ./shadowsocks/shadowsocks
+    mysql -u ssuser -psspasswd sspanel < ./shadowsocks.sql
 修改配置：
 
-vi Config.py #红字为需要对应修改的部份
+    vi Config.py #红字为需要对应修改的部份
+***
 
-MYSQL_HOST = 'localhost'
-MYSQL_PORT = 3306
-MYSQL_USER = 'ssuser'
-MYSQL_PASS = 'sspasswd'
-MYSQL_DB = 'sspanel'
+
+    MYSQL_HOST = 'localhost'
+    MYSQL_PORT = 3306
+    MYSQL_USER = 'ssuser'
+    MYSQL_PASS = 'sspasswd'
+    MYSQL_DB = 'sspanel'
 设置默认的加密方式：#红字为需要对应修改的部份
 
 {
