@@ -6,7 +6,7 @@
 
 ss-panel控制台使用本人定制的版本：[https://github.com/maxidea-com/ss-panel](https://github.com/maxidea-com/ss-panel) （基于[https://github.com/orvice/ss-panel](https://github.com/orvice/ss-panel)）
 
-感谢 orvice (ss-panel & shadowsocks-go mu)、mengskysama (shadowsocks manuser) 对开源的贡献！
+感谢 orvice (ss-panel & shadowsocks-go mu)、mengskysama (shadowsocks manyuser) 对开源的贡献！
 
  
 ***
