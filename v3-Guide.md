@@ -108,8 +108,9 @@ ss-panel v3支持多种存储用户认证信息的方式，推荐使用Redis存�
     MYSQL_DB = 'sspanel'
 设置默认的加密方式： 
 
+    vi config.json
     {
-        "server":"0.0.0.0",
+        "server":"0.0.0.0", #除了容器以外，VPS等云主机一般需要设置为公网IP地址
         "server_ipv6": "[::]",
         "server_port":8388,
         "local_address": "127.0.0.1",
