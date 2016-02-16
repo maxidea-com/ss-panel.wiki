@@ -15,65 +15,66 @@ ss-panel控制台使用本人定制的版本：[https://github.com/maxidea-com/s
     apt-get update #更新源
  
 
-1.1）设置中国时区
+###1.1）设置中国时区
 
-tzselect #运行后选择“Asia->China->Beijing Time”
-cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
-date #此时时区正确显示为CST，例如: Sat Feb 13 16:55:55 CST 2016
-1.2) 设置中文支持
+    tzselect #运行后选择“Asia->China->Beijing Time”
+    cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+    date #此时时区正确显示为CST，例如: Sat Feb 13 16:55:55 CST 2016
+###1.2) 设置中文支持
 
-vi /var/lib/locales/supported.d/local
+    vi /var/lib/locales/supported.d/local
 写入：
 
-zh_CN.GBK GBK
-zh_CN.GB2312 GB2312
-zh_CN.GB18030 GB18030
-dpkg-reconfigure locales #修改完local后重设本地语言支持
+    zh_CN.GBK GBK
+    zh_CN.GB2312 GB2312
+    zh_CN.GB18030 GB18030
+
+    dpkg-reconfigure locales #修改完local后重设本地语言支持
  
 
-vi /etc/vim/vimrc #设置vi的中文支持
+    vi /etc/vim/vimrc #设置vi的中文支持
 添加：
 
-set fileencodings=utf-8,gb2312,gbk,gb18030
-set termencoding=utf-8
-set encoding=prc
+    set fileencodings=utf-8,gb2312,gbk,gb18030
+    set termencoding=utf-8
+    set encoding=prc
  
 
-2）安装Redis\MySQL\PHP\Nginx
+##2）安装Redis\MySQL\PHP\Nginx
 
-2.1）安装Redis
+###2.1）安装Redis
 
 ss-panel v3支持多种存储用户认证信息的方式，推荐使用Redis存储
 
-apt-get install redis-server #安装完成保持默认配置即可
+    apt-get install redis-server #安装完成保持默认配置即可
  
 
-2.2）安装和配置MySQL
+###2.2）安装和配置MySQL
 
-apt-get install mysql-server #安装过程会提示配置root用户密码，例如: pw123456
+    apt-get install mysql-server #安装过程会提示配置root用户密码，例如: pw123456
 启动mysql：
 
-service mysql start
+    service mysql start
 创建ss用的mysql用户及数据库:
 
-mysql -u root -p #输入root用户密码pw123456，进入mysql交互命令行
+    mysql -u root -p #输入root用户密码pw123456，进入mysql交互命令行
 创建名为sspanel的数据库：
 
-mysql>CREATE DATABASE sspanel character SET utf8;
+    mysql>CREATE DATABASE sspanel character SET utf8;
 创建用户ssuser密码sspasswd：
 
-mysql>CREATE user 'ssuser'@'localhost' IDENTIFIED BY 'sspasswd';
+    mysql>CREATE user 'ssuser'@'localhost' IDENTIFIED BY 'sspasswd';
 设置ssuer对数据库sspanel的管理权：
 
-mysql>GRANT ALL privileges ON sspanel.* TO 'ssuser'@'localhost';
-mysql>FLUSH PRIVILEGES;
-mysql>quit
+   mysql>GRANT ALL privileges ON sspanel.* TO 'ssuser'@'localhost';
+   mysql>FLUSH PRIVILEGES;
+   mysql>quit
 创建一个快捷命令，进入mysql数据库，下次登录生效：
 
-vi ~/.bash_aliases
+   vi ~/.bash_aliases
 添加一行：
 
-alias ssdb='mysql --user=ssuser --password=sspasswd --host=localhost'
+   alias ssdb='mysql --user=ssuser --password=sspasswd --host=localhost'
 2.3) 安装PHP、Nginx、Git等
 
 apt-get install git curl php5 php-guzzle php5-mysql nginx php5-fpm
