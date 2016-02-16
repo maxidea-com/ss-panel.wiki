@@ -33,8 +33,8 @@ ss-panel控制台使用本人定制的版本：[https://github.com/maxidea-com/s
 
     dpkg-reconfigure locales #修改完local后重设本地语言支持
  
-
-    vi /etc/vim/vimrc #设置vi的中文支持
+设置vi的中文支持
+    vi /etc/vim/vimrc 
 添加：
 
     set fileencodings=utf-8,gb2312,gbk,gb18030
@@ -68,12 +68,12 @@ ss-panel v3支持多种存储用户认证信息的方式，推荐使用Redis存�
     mysql>CREATE user 'ssuser'@'localhost' IDENTIFIED BY 'sspasswd';
 设置ssuer对数据库sspanel的管理权：
 
-   mysql>GRANT ALL privileges ON sspanel.* TO 'ssuser'@'localhost';
-   mysql>FLUSH PRIVILEGES;
-   mysql>quit
+    mysql>GRANT ALL privileges ON sspanel.* TO 'ssuser'@'localhost';
+    mysql>FLUSH PRIVILEGES;
+    mysql>quit
 创建一个快捷命令，进入mysql数据库，下次登录生效：
 
-   vi ~/.bash_aliases
+    vi ~/.bash_aliases
 添加一行：
 
     alias ssdb='mysql --user=ssuser --password=sspasswd --host=localhost'
