@@ -41,9 +41,3 @@ https://hub.docker.com/r/maxidea/ss-panel/
 
     `docker run -d -p 80:80 -p 1025:1025 maxidea/ss-panel`
 
-    vi /var/lib/locales/supported.d/local
-写入：
-
-    zh_CN.GBK GBK
-    zh_CN.GB2312 GB2312
-    zh_CN.GB18030 GB18030
