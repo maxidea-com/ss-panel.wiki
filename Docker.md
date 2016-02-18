@@ -26,8 +26,11 @@ https://hub.docker.com/r/maxidea/ss-panel/
 3. 初次运行镜像
 
     `docker run -i -t maxidea/ss-panel /bin/bash #运行并进入容器`
+
     `root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin #创建ss-panel管理员帐户`
+
     `root@[CONTAINER ID]:/ supervisorctl restart shadowsocks #重启动shadowsocks服务`
+
     `root@[CONTAINER ID]:/ exit #退出容器`
 
 4. 保存修改到镜像
