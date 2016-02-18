@@ -11,15 +11,20 @@ https://hub.docker.com/r/maxidea/ss-panel/
 
 ### 安装流程
 1. 安装docker
+
     wget -qO- https://get.docker.com/ | sh
 2. 下载镜像
+
     docker pull maxidea/ss-panel
 3. 初次运行镜像
+
     docker run -i -t maxidea/ss-panel /bin/bash #运行并进入容器
     root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin #创建ss-panel管理员帐户
     root@[CONTAINER ID]:/ supervisorctl restart shadowsocks #重启动shadowsocks服务
     root@[CONTAINER ID]:/ exit #退出容器
 4. 保存修改到镜像
+
     docker commit [CONTAINER ID] maxidea/ss-panel
 5. 再次启动镜像，后台运行，并指定端口对外
+
     docker run -d -p 80:80 -p 1025:1025 maxidea/ss-panel
