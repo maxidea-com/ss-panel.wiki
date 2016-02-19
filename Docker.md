@@ -9,35 +9,46 @@ https://hub.docker.com/r/maxidea/ss-panel/
 ## Docker版本安装
 ### 系统要求
 
-1. Docker要求64位的系统且内核版本至少为3.10（如果是Ubuntu 12.04 LTS，则要求内核版本至少是3.13）
+1) Docker要求64位的系统且内核版本至少为3.10（如果是Ubuntu 12.04 LTS，则要求内核版本至少是3.13）
 
-2. 磁盘剩余空间2GB以上
+2) 磁盘剩余空间2GB以上
 
 ### 安装流程
 
-1. 安装docker
+1) 安装docker
 
-    `wget -qO- https://get.docker.com/ | sh`
+    wget -qO- https://get.docker.com/ | sh
 
-2. 下载镜像
+2) 下载镜像
 
-    `docker pull maxidea/ss-panel`
+    docker pull maxidea/ss-panel
 
-3. 初次运行镜像
+3) 初次运行镜像
 
-    `docker run -i -t maxidea/ss-panel /bin/bash #运行并进入容器`
+    docker run -d -P maxidea/ss-panel
 
-    `root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin #创建ss-panel管理员帐户`
+    docker ps #看容器是否正常启动，例如：
+    **CONTAINER ID**        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                                                                                                       NAMES
+    **90d665f94787**        maxidea/ss-panel    "/usr/bin/supervisord"   13 seconds ago      Up 12 seconds       0.0.0.0:32777->80/tcp, 0.0.0.0:32776->1025/tcp, 0.0.0.0:32775->1026/tcp, 0.0.0.0:32774->1027/tcp, 0.0.0.0:32773->1028/tcp   nostalgic_stonebraker
 
-    `root@[CONTAINER ID]:/ supervisorctl restart shadowsocks #重启动shadowsocks服务`
+    docker exec -i -t <CONTAINER ID> /bin/bash #进入容器, CONTAINER ID样例里为90d665f94787
 
-    `root@[CONTAINER ID]:/ exit #退出容器`
+    root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin #创建ss-panel管理员帐户
 
-4. 保存修改到镜像
+    add admin/ 创建管理员帐号.....Enter your email/输入管理员邮箱: 123@qq.com
+    Enter password for: 123@qq.com / 为 123@qq.com 添加密码 123
+    Email: 123@qq.com, Password: 123! Press [Y] to create admin..... 按下[Y]确认来确认创建管理员账户..... Y
 
-    `docker commit [CONTAINER ID] maxidea/ss-panel`
+    root@[CONTAINER ID]:/ supervisorctl restart shadowsocks #重启动shadowsocks服务
 
-5. 再次启动镜像，后台运行，并指定端口对外
+     root@[CONTAINER ID]:/ service nginx restart
 
-    `docker run -d -p 80:80 -p 1025:1025 maxidea/ss-panel`
+    root@[CONTAINER ID]:/ exit #退出容器
 
+4) 保存修改到镜像
+
+    docker commit <container_id> maxidea/ss-panel
+
+5) 再次启动镜像，后台运行，并指定端口对外
+
+    docker run -d -p 80:80 -p 1025:1025 maxidea/ss-panel
