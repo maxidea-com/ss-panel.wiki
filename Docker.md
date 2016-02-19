@@ -64,7 +64,9 @@ https://hub.docker.com/r/maxidea/ss-panel/
 2) 监控进程
 
 宿主：
+
     docker exec <CONTAINER ID> supervisorctl tail -f shadowsocks stderr
 
 或者在容器内：
+
     supervisorctl tail -f shadowsocks stderr
