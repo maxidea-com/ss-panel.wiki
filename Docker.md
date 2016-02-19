@@ -72,7 +72,7 @@ https://hub.docker.com/r/maxidea/ss-panel/
 1) 用户管理
 使用admin账号登录后台：http://youripaddress:port/admin
 
-2) 监控进程
+2) 监控shadowsocks进程
 
 宿主：
 
