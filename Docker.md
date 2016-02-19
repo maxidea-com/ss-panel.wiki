@@ -15,41 +15,52 @@ https://hub.docker.com/r/maxidea/ss-panel/
 
 ### 安装流程
 
-1) 安装docker
+#### 1) 安装docker
 
     wget -qO- https://get.docker.com/ | sh
 
-2) 下载镜像
+#### 2) 下载镜像
 
     docker pull maxidea/ss-panel
 
-3) 初次运行镜像
+#### 3) 初次运行镜像
 
     docker run -d -P maxidea/ss-panel
 
-    docker ps #看容器是否正常启动，例如：
-    **CONTAINER ID**        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                                                                                                       NAMES
-    **90d665f94787**        maxidea/ss-panel    "/usr/bin/supervisord"   13 seconds ago      Up 12 seconds       0.0.0.0:32777->80/tcp, 0.0.0.0:32776->1025/tcp, 0.0.0.0:32775->1026/tcp, 0.0.0.0:32774->1027/tcp, 0.0.0.0:32773->1028/tcp   nostalgic_stonebraker
+    docker ps 
 
-    docker exec -i -t <CONTAINER ID> /bin/bash #进入容器, CONTAINER ID样例里为90d665f94787
+看容器是否正常启动，例如：
 
-    root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin #创建ss-panel管理员帐户
+    CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                                                                                                       NAMES
+    90d665f94787        maxidea/ss-panel    "/usr/bin/supervisord"   13 seconds ago      Up 12 seconds       0.0.0.0:32777->80/tcp, 0.0.0.0:32776->1025/tcp, 0.0.0.0:32775->1026/tcp, 0.0.0.0:32774->1027/tcp, 0.0.0.0:32773->1028/tcp   nostalgic_stonebraker
+
+进入容器, CONTAINER ID样例里为90d665f94787
+
+    docker exec -i -t <CONTAINER ID> /bin/bash 
+
+创建ss-panel管理员帐户
+
+    root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin 
+
+正常输出：
 
     add admin/ 创建管理员帐号.....Enter your email/输入管理员邮箱: 123@qq.com
     Enter password for: 123@qq.com / 为 123@qq.com 添加密码 123
     Email: 123@qq.com, Password: 123! Press [Y] to create admin..... 按下[Y]确认来确认创建管理员账户..... Y
 
-    root@[CONTAINER ID]:/ supervisorctl restart shadowsocks #重启动shadowsocks服务
+重启动shadowsocks服务：
+
+    root@[CONTAINER ID]:/ supervisorctl restart shadowsocks 
 
     root@[CONTAINER ID]:/ service nginx restart
 
     root@[CONTAINER ID]:/ exit #退出容器
 
-4) 保存修改到镜像
+#### 4) 保存修改到镜像
 
     docker commit <container_id> maxidea/ss-panel
 
-5) 再次启动镜像，后台运行，并指定端口对外
+#### 5) 再次启动镜像，后台运行，并指定端口对外
 
 （用户端口1025为刚建立的admin账号使用，对应的密码登录ss-panel可见）
 （1026以后的端口为新用户使用，每创建一个新用户请加一个端口映射，例子如下：）
