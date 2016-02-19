@@ -51,4 +51,20 @@ https://hub.docker.com/r/maxidea/ss-panel/
 
 5) 再次启动镜像，后台运行，并指定端口对外
 
-    docker run -d -p 80:80 -p 1025:1025 maxidea/ss-panel
+（用户端口1025为刚建立的admin账号使用，对应的密码登录ss-panel可见）
+（1026以后的端口为新用户使用，每创建一个新用户请加一个端口映射，例子如下：）
+
+    docker run -d -p 80:80 -p 1025:1025 -p 1026:1026 -p 1027:1027 maxidea/ss-panel
+
+### 管理ss-panel
+
+1) 用户管理
+使用admin账号登录后台：http://youripaddress:port/admin
+
+2) 监控进程
+
+宿主：
+    docker exec <CONTAINER ID> supervisorctl tail -f shadowsocks stderr
+
+或者在容器内：
+    supervisorctl tail -f shadowsocks stderr
