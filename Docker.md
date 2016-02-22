@@ -52,7 +52,7 @@ https://hub.docker.com/r/maxidea/ss-panel/
 
     root@[CONTAINER ID]:/ supervisorctl restart shadowsocks 
 
-    root@[CONTAINER ID]:/ service nginx restart
+    root@[CONTAINER ID]:/ supervisorctl restart nginx
 
     root@[CONTAINER ID]:/ exit #退出容器
 
