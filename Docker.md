@@ -66,7 +66,10 @@ https://hub.docker.com/r/maxidea/ss-panel/
 （1026以后的端口为新用户使用，每创建一个新用户请加一个端口映射，例子如下：）
 
     docker run -d -p 80:80 -p 1025:1025 -p 1026:1026 -p 1027:1027 maxidea/ss-panel
-
+ 给容器添加端口：
+    docker commit <container-id> maxidea/ss-panel
+    (我这里加了足够我使用的端口)
+    docker run -d -p 80:80 -p 1025:1025 -p 1026:1026 -p 1027:1027 -p 1028:1028 -p 1029:1029 -p 1030:1030 -p 1031:1031 -p 1032:1032 -p 1033:1033 -p 1034:1034 -p 1035:1035 maxidea/ss-panel
 ### 管理ss-panel
 
 1) 用户管理
